@@ -1,130 +1,63 @@
-# SpaceX-Falcon-9-Data-Wrangling
-Data wrangling project using SpaceX Falcon 9 launch data to clean, transform, and prepare mission records for analysis and machine learning. The notebook explores launch sites, orbit frequencies, and landing outcomes, then creates a binary target variable to classify first-stage landing success using Python and Pandas.
 # SpaceX Falcon 9 Data Wrangling
 
-This project focuses on cleaning, transforming, and preparing historical launch data from SpaceX Falcon 9 missions for exploratory analysis and predictive modeling.
+A Jupyter Notebook project preparing historical Falcon 9 launch records for analysis and classification.
 
-The notebook performs data wrangling tasks on launch records, analyzes mission outcomes, and creates a binary classification target to determine whether a first-stage landing was successful.
+This exercise is part of the IBM Data Science Professional Certificate capstone learning pathway.
 
-## Project Overview
+## Project Goal
 
-Reusable first-stage boosters are a key factor in reducing launch costs. Understanding the factors that influence landing success enables more accurate predictions and supports data-driven decision-making.
+Explore launch-site, orbit, and landing-outcome information, then derive a binary label indicating whether a first-stage landing was successful.
 
-This project:
+## Workflow
 
-* Loads and inspects SpaceX launch data
-* Explores launch site distributions
-* Analyzes orbital mission frequencies
-* Examines mission outcome patterns
-* Cleans and transforms raw data
-* Creates a binary target variable (`Class`) for machine learning applications
+1. Load and inspect launch records.
+2. Count launches by launch site.
+3. Examine orbit frequencies.
+4. Review booster landing outcomes.
+5. Convert outcome categories into a binary target (`Class`).
+6. Summarise the resulting target distribution.
 
-## Dataset
+## Target Definition
 
-The dataset contains historical Falcon 9 launch information, including:
+- `Class = 1`: successful landing
+- `Class = 0`: unsuccessful landing
 
-* Flight number
-* Launch date
-* Launch site
-* Payload mass
-* Orbit type
-* Booster version
-* Mission outcome
-* Landing outcome
+The exact mapping of original outcome categories is defined in the notebook and should be reviewed before reusing the dataset.
 
-## Technologies Used
+## Tools
 
-* Python 3
-* Jupyter Notebook
-* Pandas
-* NumPy
-* Matplotlib
-* Seaborn
+- Python
+- Pandas
+- NumPy
+- Jupyter Notebook
 
-## Data Wrangling Tasks
-
-### 1. Launch Site Analysis
-
-Determine the number of launches conducted at each launch site.
-
-```python
-df['LaunchSite'].value_counts()
-```
-
-### 2. Orbit Analysis
-
-Identify the frequency of launches for each orbit type.
-
-```python
-df['Orbit'].value_counts()
-```
-
-### 3. Mission Outcome Analysis
-
-Examine the occurrence of different landing outcomes.
-
-```python
-landing_outcomes = df['Outcome'].value_counts()
-```
-
-### 4. Create a Classification Label
-
-Convert landing outcomes into a binary target variable:
-
-* `1` = Successful landing
-* `0` = Unsuccessful landing
-
-```python
-landing_class = []
-
-for outcome in df['Outcome']:
-    if outcome in bad_outcomes:
-        landing_class.append(0)
-    else:
-        landing_class.append(1)
-
-df['Class'] = landing_class
-```
-
-Calculate the overall landing success rate:
-
-```python
-df['Class'].mean()
-```
-
-## Project Structure
+## Repository Contents
 
 ```text
-├── labs-jupyter-spacex-Data wrangling-v2.ipynb
-├── dataset_part_1.csv
-├── README.md
+.
+├── SpaceX Falcon 9 Data Wrangling.ipynb
+└── README.md
 ```
 
-## Key Findings
+## Running the Notebook
 
-* Falcon 9 launches originate from multiple launch sites with varying frequencies.
-* Certain orbit types are more common than others.
-* Landing outcomes vary significantly across missions.
-* Approximately 66% of first-stage landings in the dataset were successful.
+Install the libraries imported in the notebook and launch Jupyter:
 
-## Future Work
+```bash
+jupyter notebook
+```
 
-* Perform exploratory data analysis (EDA)
-* Visualize launch trends and success rates
-* Engineer additional features
-* Build classification models to predict landing success
-* Evaluate model performance using accuracy, precision, recall, and F1-score
+Open `SpaceX Falcon 9 Data Wrangling.ipynb` and run its cells in order.
 
-## References
+## Interpretation
 
-* SpaceX Falcon 9 launch data
-* [SpaceX Official Website](https://www.spacex.com?utm_source=chatgpt.com)
-* [IBM Data Science Professional Certificate](https://www.coursera.org/professional-certificates/ibm-data-science?utm_source=chatgpt.com)
-* [SpaceX API Documentation](https://github.com/r-spacex/SpaceX-API?utm_source=chatgpt.com)
+The previous README reported an approximate 66% landing success rate. Treat this as a notebook-specific result, not a universal Falcon 9 landing rate. The exact sample and calculation should be checked before citing it elsewhere.
+
+## Next Steps
+
+Document the input data, provide reproducible dependencies, and connect the cleaned data to downstream analysis.
 
 ## Author
 
-Jehosaphat Brobbey Impiani
-
-GitHub: [Slimjoey56 GitHub Profile](https://github.com/Slimjoey56?utm_source=chatgpt.com)
-LinkedIn: [LinkedIn Profile](https://www.linkedin.com/in/jehosaphat-brobbey-impiani-9797b8252?utm_source=chatgpt.com)
+Jehosaphat Brobbey Impiani  
+[GitHub](https://github.com/Slimjoey56)
