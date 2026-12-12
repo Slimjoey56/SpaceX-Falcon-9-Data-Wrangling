@@ -1,63 +1,44 @@
-# SpaceX Falcon 9 Data Wrangling
+# SpaceX Falcon 9 Data Wrangling and Outcome Labelling
 
-A Jupyter Notebook project preparing historical Falcon 9 launch records for analysis and classification.
+**Exploring the launch dataset and converting landing outcomes into the binary training label used by the machine learning models.**
 
-This exercise is part of the IBM Data Science Professional Certificate capstone learning pathway.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?logo=jupyter&logoColor=white)
 
-## Project Goal
+## What this notebook does
 
-Explore launch-site, orbit, and landing-outcome information, then derive a binary label indicating whether a first-stage landing was successful.
+- Profiles the dataset: missing values, data types and launch counts per site (**CCAFS SLC-40: 55**, **KSC LC-39A: 22**, **VAFB SLC-4E: 13**).
+- Counts launches per orbit type. **GTO (27)** and **ISS (21)** are the most common.
+- Breaks down the eight landing outcome types, for example `True ASDS` (drone ship landing, 41), `None None` (no landing attempt, 19) and `True RTLS` (return to launch site, 14).
+- Groups the failed or not-attempted outcomes into a set of *bad outcomes* and creates a binary **`Class`** label (1 = landed, 0 = did not land).
 
-## Workflow
+## Key result
 
-1. Load and inspect launch records.
-2. Count launches by launch site.
-3. Examine orbit frequencies.
-4. Review booster landing outcomes.
-5. Convert outcome categories into a binary target (`Class`).
-6. Summarise the resulting target distribution.
+The overall landing success rate across the 90 launches is **66.7%**. That figure is the baseline the machine learning models need to beat.
 
-## Target Definition
-
-- `Class = 1`: successful landing
-- `Class = 0`: unsuccessful landing
-
-The exact mapping of original outcome categories is defined in the notebook and should be reviewed before reusing the dataset.
-
-## Tools
-
-- Python
-- Pandas
-- NumPy
-- Jupyter Notebook
-
-## Repository Contents
-
-```text
-.
-├── SpaceX Falcon 9 Data Wrangling.ipynb
-└── README.md
-```
-
-## Running the Notebook
-
-Install the libraries imported in the notebook and launch Jupyter:
+## Run it
 
 ```bash
-jupyter notebook
+pip install -r requirements.txt
+jupyter notebook "SpaceX Falcon 9 Data Wrangling.ipynb"
 ```
 
-Open `SpaceX Falcon 9 Data Wrangling.ipynb` and run its cells in order.
+## Part of the SpaceX Falcon 9 landing prediction project
 
-## Interpretation
+This repository is one stage of an end-to-end data science project (the IBM Data Science Professional Certificate capstone) that predicts whether a Falcon 9 first stage will land successfully. A successful landing allows the booster to be reused, which is the main reason SpaceX launches cost far less than other providers'.
 
-The previous README reported an approximate 66% landing success rate. Treat this as a notebook-specific result, not a universal Falcon 9 landing rate. The exact sample and calculation should be checked before citing it elsewhere.
-
-## Next Steps
-
-Document the input data, provide reproducible dependencies, and connect the cleaned data to downstream analysis.
+| # | Stage | Repository |
+|:-:|---|---|
+| 1 | Data collection from the SpaceX REST API | [SpaceX-Launch-Data-Collection-and-Wrangling](https://github.com/Slimjoey56/SpaceX-Launch-Data-Collection-and-Wrangling) |
+| 2 | Data collection by web scraping Wikipedia | [SpaceX-Launch-Data-Web-Scraping](https://github.com/Slimjoey56/SpaceX-Launch-Data-Web-Scraping) |
+| **3** | **Data wrangling and outcome labelling** | **[SpaceX-Falcon-9-Data-Wrangling](https://github.com/Slimjoey56/SpaceX-Falcon-9-Data-Wrangling)** ← you are here |
+| 4 | Exploratory analysis with SQL | [spacex-launch-data-sql-analysis](https://github.com/Slimjoey56/spacex-launch-data-sql-analysis) |
+| 5 | Exploratory analysis with visualisation | [spacex_launch_data_eda](https://github.com/Slimjoey56/spacex_launch_data_eda) |
+| 6 | Launch site mapping with Folium | [SpaceX-Launch-Site-Location-Analysis](https://github.com/Slimjoey56/SpaceX-Launch-Site-Location-Analysis) |
+| 7 | Machine learning prediction | [SpaceX-Machine-Learning-Prediction-Part-5-v1](https://github.com/Slimjoey56/SpaceX-Machine-Learning-Prediction-Part-5-v1) |
 
 ## Author
 
-Jehosaphat Brobbey Impiani  
-[GitHub](https://github.com/Slimjoey56)
+**Jehosaphat Brobbey Impiani**
+[GitHub](https://github.com/Slimjoey56) · [LinkedIn](https://www.linkedin.com/in/jehosaphat-brobbey-impiani-9797b8252/)
