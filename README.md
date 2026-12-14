@@ -1,5 +1,11 @@
 # SpaceX Falcon 9 Data Wrangling and Outcome Labelling
 
+> **This repository has moved.** It is now stage `03-data-wrangling` of the combined project, with its full commit history:
+> **[spacex-falcon9-landing-prediction/03-data-wrangling](https://github.com/Slimjoey56/spacex-falcon9-landing-prediction/tree/main/03-data-wrangling)**
+>
+> This copy is archived and will not be updated.
+
+
 **Exploring the launch dataset and converting landing outcomes into the binary training label used by the machine learning models.**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
